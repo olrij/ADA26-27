@@ -1,6 +1,9 @@
 package com.ada;
 
+import java.util.List;
+
 import com.entities.Persona;
+import com.entities.Titulo;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
@@ -8,21 +11,22 @@ import jakarta.persistence.Persistence;
 
 public class Main {
     public static void main(String[] args) {
-        EntityManagerFactory emf =Persistence.createEntityManagerFactory("miBD");
+        
+        GestorDB g=new GestorDB();
 
-        EntityManager em = emf.createEntityManager();
+        //g.introducirDatosPrueba();
 
-        Persona p=new Persona("30000432A","Pepito Péerez",2000,null);
+        /* 
+        List<Titulo> titulosP1 = g.buscarTitulosPersona(1);
 
+        System.out.println(titulosP1);
+        */
 
-        em.getTransaction().begin();
+        //g.borrarPersona(2);
 
-        em.persist(p);
+        //g.borrarFactura(1);
 
-        em.getTransaction().commit();
-
-        em.close();
-
+        g.borrarTitulo("DAM", 2026);
 
 
         
