@@ -11,12 +11,15 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToMany;
+import jakarta.persistence.NamedQuery;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
 @Entity 
 @Table(name="persona")
+@NamedQuery(name="mayorSueldo",query = "SELECT MAX(p.sueldo)  FROM Persona p")
+@NamedQuery(name="personaMayorSueldo",query = "SELECT p FROM Persona p WHERE p.sueldo = (SELECT MAX(p.sueldo) FROM Persona p)")
 public class Persona {
 
     @Id 
@@ -130,8 +133,7 @@ public class Persona {
 
     @Override
     public String toString() {
-        return "Persona [cod=" + cod + ", nombre=" + nombre + ", sueldo=" + sueldo + ", f_nac=" + f_nac + ", dni=" + dni
-                + ", facturas=" + facturas + ", titulos=" + titulos + "]";
+        return "Persona [cod=" + cod + ", nombre=" + nombre + ", sueldo=" + sueldo + ", f_nac=" + f_nac + "]";
     }
 
     

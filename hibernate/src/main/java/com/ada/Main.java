@@ -26,7 +26,11 @@ public class Main {
 
         //g.borrarFactura(1);
 
-        g.borrarTitulo("DAM", 2026);
+        //g.borrarTitulo("DAM", 2026);
+
+        //g.consultarFacturas();
+
+        g.consultarPersonaMayorSueldo();
 
 
         

@@ -1,6 +1,7 @@
 package com.ada;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 import com.entities.DNI;
@@ -153,6 +154,52 @@ public class GestorDB {
         em.remove(t);
 
         em.getTransaction().commit();
+    }
+
+    public void consultarFacturas(){
+
+        String sql="SELECT f FROM Factura f"; 
+        List<Factura> facturas = em.createQuery(sql).getResultList();
+
+        for(Factura f:facturas){
+            System.out.println(f);
+        }
+    }
+
+    public void consultarFacturasSuperioresAX(float limite){
+
+        String sql="SELECT p,f FROM Factura f,Persona p WHERE f.persona=p AND f.cantidad>:lim"; 
+        List result = em.createQuery(sql).setParameter("lim", limite).getResultList();
+
+        
+        Iterator resultIT = result.iterator();
+
+        while(resultIT.hasNext()){
+            Object[] registro = (Object[])resultIT.next();
+            Factura factura = (Factura) registro[1];       
+            Persona persona = (Persona) registro[0];
+            System.out.println(persona);
+            System.out.println(factura);
+
+        }
+
+    }
+
+    public void consultarMayorSueldo(){
+
+        float sueldoMasALto= (float) em.createNamedQuery("mayorSueldo").getSingleResult();
+
+        System.out.println(sueldoMasALto);
+    }
+
+    public void consultarPersonaMayorSueldo(){
+
+        List<Persona> personas= (List<Persona>) em.createNamedQuery("personaMayorSueldo").getResultList();
+
+        for(Persona p:personas){
+            System.out.println(p);
+        }
+
     }
 
 
