@@ -202,6 +202,72 @@ public class GestorDB {
 
     }
 
+    public void consultarPersonaMasTitulos(){
+
+        List personasNum= em.createNamedQuery("personaConMasTitulos").getResultList();
+
+        Iterator pIt = personasNum.iterator();
+
+        while(pIt.hasNext()){
+            Object[] registro=(Object[]) pIt.next();
+            Persona p=(Persona) registro[0];
+            int num=(int) registro[1];
+            System.out.println(p);
+            System.out.println(num);
+
+
+        }
+
+    }
+
+    public void consultarPersonaYDNI(){
+
+        List personasNum= em.createNamedQuery("personasYDNI").getResultList();
+
+        Iterator pIt = personasNum.iterator();
+
+        while(pIt.hasNext()){
+            Object[] registro=(Object[]) pIt.next();
+            Persona p=(Persona) registro[0];
+            DNI dni=(DNI) registro[1];
+            System.out.println(""+p+dni);
+
+
+
+        }
+
+    }
+
+    public void consultarFacturasPersona(int codPersona){
+
+        String sql="SELECT f FROM Factura f,Persona p WHERE f.persona=p AND p.cod= :codP";
+
+        List<Factura> facturas= (List<Factura>) em.createQuery(sql).setParameter("codP", codPersona).getResultList();
+
+        for(Factura f:facturas){
+            System.out.println(f);
+        }
+
+    }
+
+    public void consultarFacturasSuperioresAX(int codPersona,int limite){
+
+        String sql="SELECT f FROM Factura f,Persona p WHERE f.persona=p AND p.cod= :codP AND t.cantidad> :limS";
+
+        List<Factura> facturas= (List<Factura>) em.createQuery(sql).setParameter("codP", codPersona).setParameter("limS",limite).getResultList();
+
+        for(Factura f:facturas){
+            System.out.println(f);
+        }
+
+    }
+
+
+
+
+
+
+
 
 
     public void cerrar(){

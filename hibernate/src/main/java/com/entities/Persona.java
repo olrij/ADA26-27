@@ -20,6 +20,13 @@ import jakarta.persistence.Table;
 @Table(name="persona")
 @NamedQuery(name="mayorSueldo",query = "SELECT MAX(p.sueldo)  FROM Persona p")
 @NamedQuery(name="personaMayorSueldo",query = "SELECT p FROM Persona p WHERE p.sueldo = (SELECT MAX(p.sueldo) FROM Persona p)")
+@NamedQuery(name="personaConMasTItulos",     query = "SELECT p, COUNT(t) FROM Persona p JOIN p.titulos t " +
+            "GROUP BY p " +
+            "HAVING COUNT(t) >= ALL (" +
+            "   SELECT COUNT(t2) FROM Persona p2 JOIN p2.titulos t2 GROUP BY p2" +
+            ")"
+) 
+@NamedQuery(name="personasYDNI",query="SELECT p,d FROM Persona p,DNI d WHERE p.dni=d")
 public class Persona {
 
     @Id 

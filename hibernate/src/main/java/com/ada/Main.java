@@ -14,7 +14,7 @@ public class Main {
         
         GestorDB g=new GestorDB();
 
-        //g.introducirDatosPrueba();
+        g.introducirDatosPrueba();
 
         /* 
         List<Titulo> titulosP1 = g.buscarTitulosPersona(1);
@@ -24,13 +24,17 @@ public class Main {
 
         //g.borrarPersona(2);
 
-        //g.borrarFactura(1);
+        //g.borrarFactura(5);
 
         //g.borrarTitulo("DAM", 2026);
 
         //g.consultarFacturas();
 
-        g.consultarPersonaMayorSueldo();
+        //g.consultarPersonaMayorSueldo();
+        
+        //g.consultarPersonaYDNI();
+
+        //g.consultarFacturasPersona(2);
 
 
         
